@@ -3,62 +3,328 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R 7 0 R] /Count 5 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Annots [8 0 R 9 0 R] /Contents 7 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 8 0 R /F2 9 0 R /F3 10 0 R >> >> /Annots [16 0 R 17 0 R] /Contents 11 0 R >>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 8 0 R /F2 9 0 R /F3 10 0 R >> >> /Contents 12 0 R >>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 8 0 R /F2 9 0 R /F3 10 0 R >> >> /Contents 13 0 R >>
 endobj
 6 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 8 0 R /F2 9 0 R /F3 10 0 R >> >> /Contents 14 0 R >>
 endobj
 7 0 obj
-<< /Length 1665 >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 8 0 R /F2 9 0 R /F3 10 0 R >> >> /Contents 15 0 R >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+11 0 obj
+<< /Length 1827 >>
 stream
-BT /F2 16 Tf 1 0 0 1 50 782 Tm (Lliurament: Lliuraments \(etiqueta t1\)) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 750.1 Tm (Aplicaci� web d'un sol usuari, sense login, per portar el seguiment de les) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 733.1 Tm (pr�ctiques del grup: taula d'alumnes per pr�ctica amb estat a temps / tard / pendent.) Tj ET
-BT /F2 12 Tf 1 0 0 1 50 706.2 Tm (Etiqueta del repositori) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 678.3000000000001 Tm (Repositori: rusben/lliuraments \(etiqueta t1, commit bc2cfda\)) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 661.3000000000001 Tm (Enlla� a l'etiqueta:) Tj ET
-BT /F3 10 Tf 1 0 0 1 50 644.3000000000001 Tm (https://github.com/rusben/lliuraments/tree/t1) Tj ET
-0 0 0 RG 0.6 w 50 642.8000000000001 m 320 642.8000000000001 l S
-BT /F1 11 Tf 1 0 0 1 50 628.3000000000001 Tm (Baixar-ne l'arxiu:) Tj ET
-BT /F3 10 Tf 1 0 0 1 50 611.3000000000001 Tm (https://github.com/rusben/lliuraments/archive/refs/tags/t1.zip) Tj ET
-0 0 0 RG 0.6 w 50 609.8000000000001 m 422 609.8000000000001 l S
-BT /F2 12 Tf 1 0 0 1 50 585.4000000000001 Tm (Fitxers inclosos a l'etiqueta t1) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 557.5000000000001 Tm (  - .gitignore            ignora secrets \(.secrets/, keys.env, *.env\), node_modules/ i .DS_Store) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 540.5000000000001 Tm (  - opencode.json         configuraci� d'OpenCode: agent per defecte i confirmaci� per a git push) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 523.5000000000001 Tm (  - PLAN.md               pla del projecte: objectiu, estructura, model de dades, API i proves) Tj ET
-BT /F1 11 Tf 1 0 0 1 50 506.5000000000001 Tm (  - data/lliuraments.json dades d'exemple: 3 pr�ctiques, 5 alumnes i 8 lliuraments) Tj ET
+BT /F2 16 Tf 0 0 0 rg 1 0 0 1 50 782 Tm (Lliurament: Lliuraments \(etiqueta t1\)) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 750.1 Tm (Aplicaci� web d'un sol usuari, sense login, per portar el seguiment de les) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 733.1 Tm (pr�ctiques del grup: taula d'alumnes per pr�ctica amb estat a temps / tard / pendent.) Tj ET
+BT /F2 12 Tf 0 0 0 rg 1 0 0 1 50 706.2 Tm (Etiqueta del repositori) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 678.3000000000001 Tm (Repositori: rusben/lliuraments \(etiqueta t1, commit bc2cfda\)) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 661.3000000000001 Tm (Enlla� a l'etiqueta:) Tj ET
+BT /F3 10 Tf 0.35 0.65 0.95 rg 1 0 0 1 50 644.3000000000001 Tm (https://github.com/rusben/lliuraments/tree/t1) Tj ET
+0.35 0.65 0.95 RG 0.6 w 50 642.8000000000001 m 320 642.8000000000001 l S
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 628.3000000000001 Tm (Baixar-ne l'arxiu:) Tj ET
+BT /F3 10 Tf 0.35 0.65 0.95 rg 1 0 0 1 50 611.3000000000001 Tm (https://github.com/rusben/lliuraments/archive/refs/tags/t1.zip) Tj ET
+0.35 0.65 0.95 RG 0.6 w 50 609.8000000000001 m 422 609.8000000000001 l S
+BT /F2 12 Tf 0 0 0 rg 1 0 0 1 50 585.4000000000001 Tm (Fitxers inclosos a l'etiqueta t1) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 557.5000000000001 Tm (  - .gitignore            ignora secrets \(.secrets/, keys.env, *.env\), node_modules/ i .DS_Store) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 540.5000000000001 Tm (  - opencode.json         configuraci� d'OpenCode: agent per defecte i confirmaci� per a git push) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 523.5000000000001 Tm (  - PLAN.md               pla del projecte: objectiu, estructura, model de dades, API i proves) Tj ET
+BT /F1 11 Tf 0 0 0 rg 1 0 0 1 50 506.5000000000001 Tm (  - data/lliuraments.json dades d'exemple: 3 pr�ctiques, 5 alumnes i 8 lliuraments) Tj ET
 
 endstream
 endobj
-8 0 obj
+12 0 obj
+<< /Length 5585 >>
+stream
+BT /F2 12 Tf 0 0 0 rg 1 0 0 1 50 790 Tm (Captures de pantalla dels fitxers \(cat al terminal\)) Tj ET
+0.15 0.17 0.21 rg 50 645.5 495 124.5 re f
+0.11 0.13 0.16 rg 50 746 495 24 re f
+0.99 0.38 0.42 rg 62 754 9 9 re f
+0.97 0.74 0.18 rg 77 754 9 9 re f
+0.3 0.79 0.35 rg 92 754 9 9 re f
+BT /F2 8.4 Tf 0.72 0.74 0.78 rg 1 0 0 1 209.3 755 Tm (bash  cat .gitignore) Tj ET
+BT /F3 8.5 Tf 0.35 0.92 0.45 rg 1 0 0 1 60 727.5 Tm (usuario@ubuntu) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 131.39999999999998 727.5 Tm (:~/lliuraments$ ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 212.99999999999997 727.5 Tm (cat .gitignore) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 716 Tm (.secrets/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 704.5 Tm (keys.env) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 693 Tm (*.env) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 681.5 Tm (node_modules/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 670 Tm (.DS_Store) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 658.5 Tm () Tj ET
+0.15 0.17 0.21 rg 50 438 495 193.5 re f
+0.11 0.13 0.16 rg 50 607.5 495 24 re f
+0.99 0.38 0.42 rg 62 615.5 9 9 re f
+0.97 0.74 0.18 rg 77 615.5 9 9 re f
+0.3 0.79 0.35 rg 92 615.5 9 9 re f
+BT /F2 8.4 Tf 0.72 0.74 0.78 rg 1 0 0 1 196.7 616.5 Tm (bash  cat opencode.json) Tj ET
+BT /F3 8.5 Tf 0.35 0.92 0.45 rg 1 0 0 1 60 589 Tm (usuario@ubuntu) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 131.39999999999998 589 Tm (:~/lliuraments$ ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 212.99999999999997 589 Tm (cat opencode.json) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 577.5 Tm ({) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 566 Tm (  "$schema": "https://opencode.ai/config.json",) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 554.5 Tm (  "default_agent": "build",) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 543 Tm (  "permissions": [) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 531.5 Tm (    {) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 520 Tm (      "action": "shell",) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 508.5 Tm (      "resource": "git push *",) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 497 Tm (      "effect": "ask") Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 485.5 Tm (    }) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 474 Tm (  ]) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 462.5 Tm (}) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 451 Tm () Tj ET
+0.15 0.17 0.21 rg 50 81 495 343 re f
+0.11 0.13 0.16 rg 50 400 495 24 re f
+0.99 0.38 0.42 rg 62 408 9 9 re f
+0.97 0.74 0.18 rg 77 408 9 9 re f
+0.3 0.79 0.35 rg 92 408 9 9 re f
+BT /F2 8.4 Tf 0.72 0.74 0.78 rg 1 0 0 1 163.1 409 Tm (bash  cat data/lliuraments.json) Tj ET
+BT /F3 8.5 Tf 0.35 0.92 0.45 rg 1 0 0 1 60 381.5 Tm (usuario@ubuntu) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 131.39999999999998 381.5 Tm (:~/lliuraments$ ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 212.99999999999997 381.5 Tm (cat data/lliuraments.json) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 370 Tm ({) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 358.5 Tm (  "practices": [) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 347 Tm (    { "id": 1, "title": "Calculadora RPN", "dueDate": "2026-10-15" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 335.5 Tm (    { "id": 2, "title": "Conversor Markdown a PDF", "dueDate": "2026-11-10" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 324 Tm (    { "id": 3, "title": "Gestor de fitxers amb CLI", "dueDate": "2026-12-12" }) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 312.5 Tm (  ],) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 301 Tm (  "students": [) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 289.5 Tm (    { "id": 1, "name": "Laia Ferrer Puig", "group": "2DAM" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 278 Tm (    { "id": 2, "name": "Marc Solé Rovira", "group": "2DAM" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 266.5 Tm (    { "id": 3, "name": "Núria Bosch Camps", "group": "2DAM" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 255 Tm (    { "id": 4, "name": "Ivan Roig Vidal", "group": "2DAW" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 243.5 Tm (    { "id": 5, "name": "Clara Miró Font", "group": "2DAW" }) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 232 Tm (  ],) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 220.5 Tm (  "deliveries": [) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 209 Tm (    { "studentId": 1, "practiceId": 1, "date": "2026-10-13" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 197.5 Tm (    { "studentId": 1, "practiceId": 2, "date": "2026-11-16" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 186 Tm (    { "studentId": 2, "practiceId": 1, "date": "2026-10-21" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 174.5 Tm (    { "studentId": 2, "practiceId": 2, "date": "2026-11-09" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 163 Tm (    { "studentId": 3, "practiceId": 1, "date": "2026-10-15" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 151.5 Tm (    { "studentId": 3, "practiceId": 2, "date": "2026-11-23" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 140 Tm (    { "studentId": 4, "practiceId": 1, "date": "2026-10-08" },) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 128.5 Tm (    { "studentId": 5, "practiceId": 2, "date": "2026-11-30" }) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 117 Tm (  ]) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 105.5 Tm (}) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 94 Tm () Tj ET
+
+endstream
+endobj
+13 0 obj
+<< /Length 6376 >>
+stream
+0.15 0.17 0.21 rg 50 82.5 495 699.5 re f
+0.11 0.13 0.16 rg 50 758 495 24 re f
+0.99 0.38 0.42 rg 62 766 9 9 re f
+0.97 0.74 0.18 rg 77 766 9 9 re f
+0.3 0.79 0.35 rg 92 766 9 9 re f
+BT /F2 8.4 Tf 0.72 0.74 0.78 rg 1 0 0 1 221.89999999999998 767 Tm (bash  cat PLAN.md) Tj ET
+BT /F3 8.5 Tf 0.35 0.92 0.45 rg 1 0 0 1 60 739.5 Tm (usuario@ubuntu) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 131.39999999999998 739.5 Tm (:~/lliuraments$ ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 212.99999999999997 739.5 Tm (cat PLAN.md) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 728 Tm (# Plan: Lliuraments — a single-user web app for tracking student deliverables) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 716.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 705 Tm (## Goal) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 693.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 682 Tm (A web app that lets a teacher keep track of their class's project deliverables. It shows a gr) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 659 Tm (id with one row per student and one column per deliverable; each cell shows whether the deliv) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 636 Tm (erable was **delivered on time**, **delivered late**, or is **pending**. The teacher marks a ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 613 Tm (delivery by entering a date \(once marked, the cell is locked and can only be undone via a but) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 590 Tm (ton that asks for confirmation\), and can add, edit, and delete students and deliverables. The) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 567 Tm ( table shows per-student totals \(delivered / late / pending\) and per-deliverable delivery rat) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 544 Tm (e \(%\) and days remaining until the deadline. No login, single user, runs locally on the teach) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 521 Tm (er's machine.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 509.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 498 Tm (## Folder structure) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 486.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 475 Tm (```) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 463.5 Tm (lliuraments/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 452 Tm (├── server.js              # HTTP server: static files + /api routes \(only node:http an) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 429 Tm (d node:fs\)) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 417.5 Tm (├── package.json           # "start": "node server.js" \(no dependencies, no build step\)) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 406 Tm (├── core/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 394.5 Tm (│   └── model.js           # Pure business logic \(ESM\): CRUD, delivery status, counte) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 371.5 Tm (rs, percentages) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 360 Tm (├── webs/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 348.5 Tm (│   ├── index.html         # Single page of the app) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 337 Tm (│   ├── styles.css         # Clean, mobile-friendly design) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 325.5 Tm (│   └── app.js             # Client: fetch to /api and DOM rendering \(no framework\)) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 314 Tm (├── data/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 302.5 Tm (│   └── lliuraments.json   # Data file \(created/updated by server.js\)) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 291 Tm (└── test/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 279.5 Tm (    ├── model.test.js      # Unit tests for core/model.js) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 268 Tm (    └── server.test.js     # End-to-end API tests against a temporary server) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 256.5 Tm (```) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 245 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 233.5 Tm (`core/model.js` is imported both by `server.js` and by `webs/app.js` \(relative path `../core/) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 210.5 Tm (model.js`\), so the same logic is used in the browser and in Node tests without installing any) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 187.5 Tm (thing.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 176 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 164.5 Tm (## Data model) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 153 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 141.5 Tm (`data/lliuraments.json` holds three lists with integer ids and `YYYY-MM-DD` dates:) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 130 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 118.5 Tm (```json) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 107 Tm ({) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 95.5 Tm (  "practices": [{ "id": 1, "title": "PDF Export", "dueDate": "2026-10-15" }],) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 84 Tm (  "students":  [{ "id": 2, "name": "Ana Ferrer", "group": "2DAM" }],) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 72.5 Tm (  "deliveries": [{ "studentId": 2, "practiceId": 1, "date": "2026-10-20" }]) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 61 Tm (}) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 49.5 Tm (```) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 38 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 26.5 Tm (Invariants \(enforced in `core/model.js`\):) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 15 Tm (- A delivery is uniquely identified by the pair `\(studentId, practiceId\)`; there can only be ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -8 Tm (one per pair.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -19.5 Tm (- Cell status is derived, not stored: `date ≤ dueDate` → **on time**, `date > dueDate` �) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -42.5 Tm (� **late**, no delivery → **pending**.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -54 Tm (- A marked delivery is locked: the API rejects any change unless the delivery is deleted firs) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Length 7016 >>
+stream
+0.15 0.17 0.21 rg 50 82.5 495 699.5 re f
+0.11 0.13 0.16 rg 50 758 495 24 re f
+0.99 0.38 0.42 rg 62 766 9 9 re f
+0.97 0.74 0.18 rg 77 766 9 9 re f
+0.3 0.79 0.35 rg 92 766 9 9 re f
+BT /F2 8.4 Tf 0.72 0.74 0.78 rg 1 0 0 1 188.3 767 Tm (bash  cat PLAN.md \(cont.\)) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 728 Tm (t \(the UI's "undo" button does exactly that, after confirmation\).) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 716.5 Tm (- Deleting a student or a deliverable also deletes their related deliveries \(cascade\).) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 705 Tm (- Ids are sequential integers \(max + 1\).) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 693.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 682 Tm (## API \(all JSON under `/api`\)) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 670.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 659 Tm (| Method & path | Purpose |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 647.5 Tm (|---|---|) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 636 Tm (| `GET /api/data` | Returns the whole state `{ practices, students, deliveries }` |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 624.5 Tm (| `POST /api/students` | Add a student `{ name, group }` → returns the created student |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 613 Tm (| `PUT /api/students/:id` | Edit name/group |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 601.5 Tm (| `DELETE /api/students/:id` | Delete a student and their deliveries |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 590 Tm (| `POST /api/practices` | Add a deliverable `{ title, dueDate }` |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 578.5 Tm (| `PUT /api/practices/:id` | Edit title/dueDate |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 567 Tm (| `DELETE /api/practices/:id` | Delete a deliverable and its deliveries |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 555.5 Tm (| `POST /api/deliveries` | Mark a delivery `{ studentId, practiceId, date }`; `409` if it alr) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 532.5 Tm (eady exists \(lock\) |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 521 Tm (| `DELETE /api/deliveries/:studentId/:practiceId` | Undo a delivery \(unlock\) |) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 509.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 498 Tm (Errors: `404` for non-existent ids, `400` for invalid payloads \(missing or malformed date, em) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 475 Tm (pty name\), `409` for locked cells. Every successful write operation rewrites `data/lliurament) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 452 Tm (s.json` atomically \(write to a temporary file and rename\) and the client reloads the state af) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 429 Tm (ter each change.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 417.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 406 Tm (## Testing strategy) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 394.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 383 Tm (**Automated tests** \(`node --test`, no dependencies, run with `npm test`\):) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 371.5 Tm (- `test/model.test.js` \(unit\): on-time/late/pending status depending on the date relative to ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 348.5 Tm (the deadline \(including same-day and month/year boundaries\); lock \(reject marking an already-) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 325.5 Tm (marked cell\); cascade delete of deliveries when deleting a student or deliverable; per-studen) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 302.5 Tm (t counters and per-deliverable percentages; sequential integer ids; add/update/delete of stud) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 279.5 Tm (ents and deliverables.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 268 Tm (- `test/server.test.js` \(integration\): start the server on an ephemeral port with a temporary) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 245 Tm ( data file and make real HTTP requests: correct status codes \(`200/201/400/404/409`\), persist) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 222 Tm (ence \(data survives after a restart\), and that `/api` never returns HTML and static files nev) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 199 Tm (er escape from `webs/` \(no path traversal\).) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 187.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 176 Tm (**Manual testing** \(checklist, not automatable\):) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 164.5 Tm (- Visual design on mobile and desktop \(table scrolls horizontally without breaking the layout) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 141.5 Tm (\).) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 130 Tm (- Accessibility: sufficient color contrast \(status never conveyed by color alone — each cel) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 107 Tm (l has a letter/icon + text\), logical keyboard navigation, readable screen-reader labels.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 95.5 Tm (- The confirmation dialog when undoing a delivery, and the overall editing UX \(forms, modals,) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 72.5 Tm ( toasts\).) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 61 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 49.5 Tm (## The six features, in build order) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 38 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 26.5 Tm (1. **Server skeleton + read-only table**: the teacher can start the app with `npm start` and ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 3.5 Tm (see, at `http://localhost:3000`, the student × deliverable table with the status of each cel) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -19.5 Tm (l \(on time / late / pending\) and the per-student and per-deliverable totals, loaded from `dat) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -42.5 Tm (a/lliuraments.json` — without being able to edit anything.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -54 Tm (2. **Manage students**: the teacher can add, rename, change the group of, and delete students) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -77 Tm ( \(deleting also removes their deliveries\), and the table updates immediately.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -88.5 Tm (3. **Manage deliverables**: the teacher can add, edit \(title and deadline date\), and delete d) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -111.5 Tm (eliverables \(deleting also removes their deliveries\), and the table's columns update immediat) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -134.5 Tm (ely.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 -146 Tm (4. **Mark a delivery**: the teacher can click on any pending cell, pick the delivery date, an) Tj ET
+
+endstream
+endobj
+15 0 obj
+<< /Length 2359 >>
+stream
+0.15 0.17 0.21 rg 50 542.5 495 239.5 re f
+0.11 0.13 0.16 rg 50 758 495 24 re f
+0.99 0.38 0.42 rg 62 766 9 9 re f
+0.97 0.74 0.18 rg 77 766 9 9 re f
+0.3 0.79 0.35 rg 92 766 9 9 re f
+BT /F2 8.4 Tf 0.72 0.74 0.78 rg 1 0 0 1 188.3 767 Tm (bash  cat PLAN.md \(cont.\)) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 728 Tm (d the cell changes to on time or late depending on whether the date is on or before the deadl) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 705 Tm (ine; once marked, the cell is locked and cannot be edited.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 693.5 Tm (5. **Undo a delivery**: the teacher can click on a marked cell to undo the delivery via a but) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 670.5 Tm (ton that asks for confirmation, which puts the cell back to pending and unlocks it.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 659 Tm (6. **Polished product**: the teacher sees per-student totals \(delivered/late/pending\) and per) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 636 Tm (-deliverable delivery rate \(%\) and days remaining until the deadline, with a clean, mobile-fr) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 613 Tm (iendly, accessible design \(status distinguishable without relying on color, keyboard navigati) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 590 Tm (on, aria labels\).) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 578.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 567 Tm (---) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 555.5 Tm () Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 544 Tm (Two notes before we start: \(1\) I have understood that the app does not *open* the browser aut) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 521 Tm (omatically, it is *accessible* at `http://localhost:3000` \(auto-opening would require dependi) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 498 Tm (ng on `child_process`, which I don't like if we can avoid it; say the word if you want it any) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 475 Tm (way\). \(2\) I have kept `data/lliuraments.json` inside the repository as you indicated; if you ) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 452 Tm (prefer to keep the data out of git, we can add it to `.gitignore`.) Tj ET
+BT /F3 8.5 Tf 0.93 0.94 0.96 rg 1 0 0 1 60 440.5 Tm () Tj ET
+
+endstream
+endobj
+16 0 obj
 << /Subtype /Link /Rect [50 642.3000000000001 324 652.8000000000001] /Border [0 0 0] /A << /S /URI /URI (https://github.com/rusben/lliuraments/tree/t1) >> >>
 endobj
-9 0 obj
+17 0 obj
 << /Subtype /Link /Rect [50 609.3000000000001 426 619.8000000000001] /Border [0 0 0] /A << /S /URI /URI (https://github.com/rusben/lliuraments/archive/refs/tags/t1.zip) >> >>
 endobj
 xref
-0 10
+0 18
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000115 00000 n 
-0000000283 00000 n 
-0000000380 00000 n 
-0000000482 00000 n 
-0000000577 00000 n 
-0000002294 00000 n 
-0000002467 00000 n 
+0000000139 00000 n 
+0000000311 00000 n 
+0000000459 00000 n 
+0000000607 00000 n 
+0000000755 00000 n 
+0000000903 00000 n 
+0000001000 00000 n 
+0000001102 00000 n 
+0000001198 00000 n 
+0000003078 00000 n 
+0000008716 00000 n 
+0000015145 00000 n 
+0000022214 00000 n 
+0000024626 00000 n 
+0000024800 00000 n 
 trailer
-<< /Size 10 /Root 1 0 R >>
+<< /Size 18 /Root 1 0 R >>
 startxref
-2657
+24991
 %%EOF
