@@ -129,6 +129,13 @@ main {
   gap: var(--space-1);
 }
 
+.practice-stats {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
 .delivery-table tbody th[scope="row"] {
   max-width: 280px;
   font-weight: 600;
@@ -179,6 +186,12 @@ main {
   margin-left: var(--space-2);
   font-size: 0.75rem;
   color: var(--color-text-muted);
+}
+
+.totals-cell {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 .student-name {
@@ -455,7 +468,12 @@ main {
     color: var(--color-text-muted);
   }
 
-  .delivery-table tbody tr:last-child td:last-child {
+  .delivery-table td.totals-cell {
+    display: none;
+  }
+
+  .delivery-table tbody tr:last-child td:nth-last-child(2),
+  .delivery-table tbody tr:last-child td.totals-cell {
     border-bottom: none;
   }
 }
