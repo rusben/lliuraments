@@ -170,3 +170,26 @@ export function markDelivery(deliveries, studentId, practiceId, date) {
   const delivery = { studentId, practiceId, date };
   return { deliveries: [...deliveries, delivery], delivery };
 }
+
+/**
+ * Removes the delivery for the (studentId, practiceId) pair, putting the
+ * cell back to pending. Does not mutate the input list.
+ * @param {{ studentId: number, practiceId: number, date: string }[]} deliveries
+ * @param {number} studentId
+ * @param {number} practiceId
+ * @returns {{ deliveries: { studentId: number, practiceId: number, date: string }[] } | null}
+ *   The list without the delivery, or null when the delivery does not exist.
+ */
+export function undoDelivery(deliveries, studentId, practiceId) {
+  const exists = deliveries.some(
+    (delivery) =>
+      delivery.studentId === studentId && delivery.practiceId === practiceId
+  );
+  if (!exists) return null;
+  return {
+    deliveries: deliveries.filter(
+      (delivery) =>
+        delivery.studentId !== studentId || delivery.practiceId !== practiceId
+    ),
+  };
+}

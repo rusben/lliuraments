@@ -52,6 +52,17 @@ function buildCell(delivery, practice, student) {
     date.className = "cell-date";
     date.textContent = formatDate(delivery.date);
     td.appendChild(date);
+
+    const undoButton = document.createElement("button");
+    undoButton.type = "button";
+    undoButton.className = "undo-button";
+    undoButton.textContent = "Desfer";
+    undoButton.setAttribute(
+      "aria-label",
+      `Desfer el lliurament de ${student.name} a ${practice.title}`
+    );
+    undoButton.addEventListener("click", () => removeDelivery(student, practice));
+    td.appendChild(undoButton);
   } else {
     const markButton = document.createElement("button");
     markButton.type = "button";
@@ -120,6 +131,23 @@ function startMarking(td, student, practice) {
   form.appendChild(cancelButton);
   td.appendChild(form);
   dateInput.focus();
+}
+
+/**
+ * Asks for confirmation and undoes the delivery for the (student, practice)
+ * pair, putting the cell back to pending.
+ * @param {{ id: number, name: string, group: string }} student
+ * @param {{ id: number, title: string, dueDate: string }} practice
+ */
+async function removeDelivery(student, practice) {
+  const confirmed = window.confirm("Segur que vols desfer el lliurament?");
+  if (!confirmed) return;
+  const ok = await sendRequest(
+    "DELETE",
+    `/api/deliveries/${student.id}/${practice.id}`,
+    null
+  );
+  if (!ok) showMessage(SAVE_ERROR_MESSAGE);
 }
 
 function buildStudentRow(student, practices, deliveries) {
