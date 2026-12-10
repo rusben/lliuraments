@@ -12,6 +12,7 @@ import {
   deletePractice,
   isValidPracticeTitle,
   isValidDueDate,
+  markDelivery,
 } from "./webs/lliuraments.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -323,6 +324,58 @@ export function createServer(dataFile = DEFAULT_DATA_FILE) {
             }
             return;
           }
+        }
+
+        if (pathname === "/api/deliveries" && req.method === "POST") {
+          let body;
+          try {
+            body = await readJsonBody(req);
+          } catch {
+            sendJson(res, 400, { error: "Cos de la petició no vàlid." });
+            return;
+          }
+          const studentId =
+            body !== null && typeof body === "object" ? body.studentId : undefined;
+          const practiceId =
+            body !== null && typeof body === "object" ? body.practiceId : undefined;
+          const date = body !== null && typeof body === "object" ? body.date : undefined;
+          if (
+            !Number.isInteger(studentId) ||
+            studentId <= 0 ||
+            !Number.isInteger(practiceId) ||
+            practiceId <= 0
+          ) {
+            sendJson(res, 400, { error: "L'estudiant i la pràctica són obligatoris." });
+            return;
+          }
+          if (!isValidDueDate(date)) {
+            sendJson(res, 400, { error: "La data del lliurament no és vàlida." });
+            return;
+          }
+          try {
+            const data = await readData(dataFile);
+            const studentExists = data.students.some((s) => s.id === studentId);
+            const practiceExists = data.practices.some((p) => p.id === practiceId);
+            if (!studentExists || !practiceExists) {
+              sendJson(res, 404, { error: "Estudiant o pràctica no trobats." });
+              return;
+            }
+            const result = markDelivery(data.deliveries, studentId, practiceId, date);
+            if (!result) {
+              sendJson(res, 409, { error: "Aquest lliurament ja existeix." });
+              return;
+            }
+            const updated = {
+              practices: data.practices,
+              students: data.students,
+              deliveries: result.deliveries,
+            };
+            await saveData(dataFile, updated);
+            sendJson(res, 201, { delivery: result.delivery, ...updated });
+          } catch {
+            sendJson(res, 500, { error: "No s'han pogut desar les dades." });
+          }
+          return;
         }
 
         sendJson(res, 404, { error: "Ruta d'API no trobada." });
