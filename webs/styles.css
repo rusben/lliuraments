@@ -313,6 +313,22 @@ main {
   text-decoration: underline;
 }
 
+.undo-button {
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+  background: none;
+  border: none;
+  padding: var(--space-1) var(--space-2);
+  margin-left: var(--space-2);
+  cursor: pointer;
+}
+
+.undo-button:hover {
+  color: var(--color-danger-hover);
+  text-decoration: underline;
+}
+
 .mark-form {
   display: flex;
   align-items: center;

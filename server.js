@@ -13,6 +13,7 @@ import {
   isValidPracticeTitle,
   isValidDueDate,
   markDelivery,
+  undoDelivery,
 } from "./webs/lliuraments.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -376,6 +377,37 @@ export function createServer(dataFile = DEFAULT_DATA_FILE) {
             sendJson(res, 500, { error: "No s'han pogut desar les dades." });
           }
           return;
+        }
+
+        const deliveryMatch = pathname.match(/^\/api\/deliveries\/([^/]+)\/([^/]+)$/);
+        if (deliveryMatch) {
+          const studentId = parseId(deliveryMatch[1]);
+          const practiceId = parseId(deliveryMatch[2]);
+
+          if (req.method === "DELETE") {
+            if (studentId === null || practiceId === null) {
+              sendJson(res, 404, { error: "Lliurament no trobat." });
+              return;
+            }
+            try {
+              const data = await readData(dataFile);
+              const result = undoDelivery(data.deliveries, studentId, practiceId);
+              if (!result) {
+                sendJson(res, 404, { error: "Lliurament no trobat." });
+                return;
+              }
+              const updated = {
+                practices: data.practices,
+                students: data.students,
+                deliveries: result.deliveries,
+              };
+              await saveData(dataFile, updated);
+              sendJson(res, 200, updated);
+            } catch {
+              sendJson(res, 500, { error: "No s'han pogut desar les dades." });
+            }
+            return;
+          }
         }
 
         sendJson(res, 404, { error: "Ruta d'API no trobada." });

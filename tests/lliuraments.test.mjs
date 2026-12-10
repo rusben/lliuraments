@@ -10,6 +10,7 @@ import {
   updatePractice,
   deletePractice,
   markDelivery,
+  undoDelivery,
   isValidDueDate,
   isValidPracticeTitle,
 } from "../webs/lliuraments.js";
@@ -168,6 +169,20 @@ test("markDelivery adds the delivery to the list and returns it", () => {
 
 test("markDelivery returns null when the pair already exists", () => {
   assert.equal(markDelivery(markedDeliveries, 1, 1, "2026-10-20"), null);
+  assert.equal(markedDeliveries.length, 2);
+});
+
+test("undoDelivery removes the delivery for the pair from the list", () => {
+  const result = undoDelivery(markedDeliveries, 1, 1);
+  assert.deepEqual(result.deliveries, [
+    { studentId: 2, practiceId: 1, date: "2026-10-21" },
+  ]);
+  assert.equal(markedDeliveries.length, 2);
+});
+
+test("undoDelivery returns null when the delivery does not exist", () => {
+  assert.equal(undoDelivery(markedDeliveries, 1, 2), null);
+  assert.equal(undoDelivery(markedDeliveries, 99, 1), null);
   assert.equal(markedDeliveries.length, 2);
 });
 

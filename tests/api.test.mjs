@@ -532,3 +532,72 @@ test("POST /api/deliveries for a pair that already exists responds 409 and chang
   assert.ok(body.error.length > 0);
   assert.deepEqual(await getData(base), before);
 });
+
+test("DELETE /api/deliveries/:studentId/:practiceId responds 200 and removes the delivery", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const existing = before.deliveries[0];
+  const response = await fetch(
+    `${base}/api/deliveries/${existing.studentId}/${existing.practiceId}`,
+    { method: "DELETE" }
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.deepEqual(
+    body.deliveries,
+    before.deliveries.filter(
+      (d) =>
+        !(d.studentId === existing.studentId && d.practiceId === existing.practiceId)
+    )
+  );
+  assert.deepEqual(body.students, before.students);
+  assert.deepEqual(body.practices, before.practices);
+  assert.ok(
+    !body.deliveries.some(
+      (d) =>
+        d.studentId === existing.studentId && d.practiceId === existing.practiceId
+    )
+  );
+});
+
+test("DELETE /api/deliveries/:studentId/:practiceId for a delivery that does not exist responds 404 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const missing = before.students
+    .flatMap((student) =>
+      before.practices.map((practice) => ({
+        studentId: student.id,
+        practiceId: practice.id,
+      }))
+    )
+    .find(
+      (pair) =>
+        !before.deliveries.some(
+          (d) => d.studentId === pair.studentId && d.practiceId === pair.practiceId
+        )
+    );
+  assert.ok(missing, "the test data must have at least one pair without a delivery");
+  const response = await fetch(
+    `${base}/api/deliveries/${missing.studentId}/${missing.practiceId}`,
+    { method: "DELETE" }
+  );
+  assert.equal(response.status, 404);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("DELETE /api/deliveries with invalid ids responds 404 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(
+    `${base}/api/deliveries/abc/${before.practices[0].id}`,
+    { method: "DELETE" }
+  );
+  assert.equal(response.status, 404);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
