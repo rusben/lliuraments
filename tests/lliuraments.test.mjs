@@ -16,6 +16,7 @@ import {
   studentTotals,
   practiceRate,
   daysRemaining,
+  daysLabel,
 } from "../webs/lliuraments.js";
 
 const practice = { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" };
@@ -321,4 +322,18 @@ test("daysRemaining returns a negative number when the due date is in the past",
 test("daysRemaining handles month and year boundaries", () => {
   assert.equal(daysRemaining("2027-01-01", "2026-12-31"), 1);
   assert.equal(daysRemaining("2026-03-01", "2026-02-28"), 1);
+});
+
+test("daysLabel shows the days left before the due date", () => {
+  assert.equal(daysLabel(41), "Queden 41 dies");
+  assert.equal(daysLabel(1), "Queda 1 dia");
+});
+
+test("daysLabel shows the due date is today", () => {
+  assert.equal(daysLabel(0), "Acaba avui");
+});
+
+test("daysLabel never shows a negative number when the due date is past", () => {
+  assert.equal(daysLabel(-1), "Va acabar fa 1 dia");
+  assert.equal(daysLabel(-56), "Va acabar fa 56 dies");
 });

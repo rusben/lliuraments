@@ -253,3 +253,17 @@ export function daysRemaining(dueDate, today) {
   const start = new Date(`${today}T00:00:00Z`);
   return Math.round((due.getTime() - start.getTime()) / 86400000);
 }
+
+/**
+ * Returns the Catalan text shown for the days left until a due date.
+ * Past due dates say how long ago they expired instead of a negative number.
+ * @param {number} days the result of daysRemaining
+ * @returns {string}
+ */
+export function daysLabel(days) {
+  if (days > 1) return `Queden ${days} dies`;
+  if (days === 1) return "Queda 1 dia";
+  if (days === 0) return "Acaba avui";
+  if (days === -1) return "Va acabar fa 1 dia";
+  return `Va acabar fa ${-days} dies`;
+}

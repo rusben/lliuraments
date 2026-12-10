@@ -454,9 +454,10 @@ main {
 
   .delivery-table td {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
+    justify-content: flex-end;
+    gap: var(--space-1) var(--space-2);
     border-bottom: 1px solid var(--color-border);
     white-space: normal;
   }
@@ -464,8 +465,23 @@ main {
   .delivery-table td::before {
     content: attr(data-label);
     flex: 0 0 50%;
+    margin-right: auto;
     font-size: 0.8125rem;
     color: var(--color-text-muted);
+  }
+
+  .delivery-table td .cell-date {
+    margin-left: 0;
+  }
+
+  .mark-form {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .mark-form input {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .delivery-table td.totals-cell {
