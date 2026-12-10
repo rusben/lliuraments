@@ -193,3 +193,63 @@ export function undoDelivery(deliveries, studentId, practiceId) {
     ),
   };
 }
+
+/**
+ * Returns the totals of a student across all practices: how many were
+ * delivered on time, how many were delivered late, and how many are pending.
+ * The three numbers add up to the number of practices. Does not mutate the
+ * input.
+ * @param {{ practices: { id: number, title: string, dueDate: string }[], students: { id: number, name: string, group: string }[], deliveries: { studentId: number, practiceId: number, date: string }[] }} data
+ * @param {number} studentId
+ * @returns {{ delivered: number, late: number, pending: number }}
+ */
+export function studentTotals(data, studentId) {
+  const { practices, deliveries } = data;
+  let delivered = 0;
+  let late = 0;
+  let pending = 0;
+  for (const practice of practices) {
+    const delivery =
+      deliveries.find(
+        (d) => d.studentId === studentId && d.practiceId === practice.id
+      ) ?? null;
+    const status = cellStatus(delivery, practice);
+    if (status === "on time") delivered += 1;
+    else if (status === "late") late += 1;
+    else pending += 1;
+  }
+  return { delivered, late, pending };
+}
+
+/**
+ * Returns the percentage of students who have delivered a practice (on time
+ * or late), as an integer from 0 to 100 rounded with Math.round. Returns 0
+ * when there are no students.
+ * @param {{ practices: { id: number, title: string, dueDate: string }[], students: { id: number, name: string, group: string }[], deliveries: { studentId: number, practiceId: number, date: string }[] }} data
+ * @param {number} practiceId
+ * @returns {number}
+ */
+export function practiceRate(data, practiceId) {
+  const { students, deliveries } = data;
+  if (students.length === 0) return 0;
+  const deliveredCount = students.filter((student) =>
+    deliveries.some(
+      (d) => d.studentId === student.id && d.practiceId === practiceId
+    )
+  ).length;
+  return Math.round((deliveredCount / students.length) * 100);
+}
+
+/**
+ * Returns the whole number of days from today to the due date: 0 on the due
+ * date, positive when the due date is in the future, negative when it is in
+ * the past. Both dates are parsed as UTC to avoid timezone issues.
+ * @param {string} dueDate a YYYY-MM-DD date
+ * @param {string} today a YYYY-MM-DD date
+ * @returns {number}
+ */
+export function daysRemaining(dueDate, today) {
+  const due = new Date(`${dueDate}T00:00:00Z`);
+  const start = new Date(`${today}T00:00:00Z`);
+  return Math.round((due.getTime() - start.getTime()) / 86400000);
+}

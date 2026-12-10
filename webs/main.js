@@ -1,4 +1,10 @@
-import { cellStatus, formatDate } from "./lliuraments.js";
+import {
+  cellStatus,
+  formatDate,
+  studentTotals,
+  practiceRate,
+  daysRemaining,
+} from "./lliuraments.js";
 
 const STATUS_LABELS = {
   "on time": "Lliurat",
@@ -8,8 +14,8 @@ const STATUS_LABELS = {
 
 const STATUS_ICONS = {
   "on time": "✓",
-  "late": "!",
-  "pending": "…",
+  "late": "✗",
+  "pending": "○",
 };
 
 const SAVE_ERROR_MESSAGE = "No s'han pogut desar les dades.";
@@ -78,7 +84,10 @@ function buildCell(delivery, practice, student) {
 
   const parts = [STATUS_LABELS[status]];
   if (delivery) parts.push(formatDate(delivery.date));
-  td.setAttribute("aria-label", `${practice.title}: ${parts.join(", ")}`);
+  td.setAttribute(
+    "aria-label",
+    `${student.name}, ${practice.title}: ${parts.join(", ")}`
+  );
   return td;
 }
 
@@ -150,7 +159,8 @@ async function removeDelivery(student, practice) {
   if (!ok) showMessage(SAVE_ERROR_MESSAGE);
 }
 
-function buildStudentRow(student, practices, deliveries) {
+function buildStudentRow(student, data) {
+  const { practices, deliveries } = data;
   const row = document.createElement("tr");
 
   const rowHeader = document.createElement("th");
@@ -190,10 +200,22 @@ function buildStudentRow(student, practices, deliveries) {
       ) ?? null;
     row.appendChild(buildCell(delivery, practice, student));
   }
+
+  const totals = studentTotals(data, student.id);
+  const totalsCell = document.createElement("td");
+  totalsCell.className = "totals-cell";
+  totalsCell.dataset.label = "Resum";
+  totalsCell.textContent = `Lliurats: ${totals.delivered} · Tard: ${totals.late} · Pendents: ${totals.pending}`;
+  totalsCell.setAttribute(
+    "aria-label",
+    `Resum de ${student.name}: ${totals.delivered} lliurats a temps, ${totals.late} tardis i ${totals.pending} pendents`
+  );
+  row.appendChild(totalsCell);
+
   return row;
 }
 
-function buildPracticeHeader(practice) {
+function buildPracticeHeader(practice, data) {
   const th = document.createElement("th");
   th.scope = "col";
 
@@ -231,11 +253,35 @@ function buildPracticeHeader(practice) {
   actions.appendChild(deleteButton);
   meta.appendChild(actions);
   th.appendChild(meta);
+
+  const rate = practiceRate(data, practice.id);
+  const days = daysRemaining(practice.dueDate, todayIso());
+  const stats = document.createElement("span");
+  stats.className = "practice-stats";
+  stats.textContent = `Lliurats: ${rate}% · Queden ${days} dies`;
+  stats.setAttribute(
+    "aria-label",
+    `${practice.title}: ${rate}% de lliuraments, ${days} dies per a la data límit`
+  );
+  th.appendChild(stats);
+
   return th;
 }
 
+/**
+ * Returns today's date as a YYYY-MM-DD string in the local timezone.
+ * @returns {string}
+ */
+function todayIso() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function renderTable(data) {
-  const { practices, students, deliveries } = data;
+  const { practices, students } = data;
 
   const table = document.createElement("table");
   table.className = "delivery-table";
@@ -245,16 +291,17 @@ function renderTable(data) {
   const corner = document.createElement("th");
   corner.scope = "col";
   corner.textContent = "Estudiant";
+  corner.setAttribute("aria-label", "Estudiant");
   headRow.appendChild(corner);
   for (const practice of practices) {
-    headRow.appendChild(buildPracticeHeader(practice));
+    headRow.appendChild(buildPracticeHeader(practice, data));
   }
   thead.appendChild(headRow);
   table.appendChild(thead);
 
   const tbody = document.createElement("tbody");
   for (const student of students) {
-    tbody.appendChild(buildStudentRow(student, practices, deliveries));
+    tbody.appendChild(buildStudentRow(student, data));
   }
   table.appendChild(tbody);
 

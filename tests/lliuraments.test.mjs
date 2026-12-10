@@ -13,6 +13,9 @@ import {
   undoDelivery,
   isValidDueDate,
   isValidPracticeTitle,
+  studentTotals,
+  practiceRate,
+  daysRemaining,
 } from "../webs/lliuraments.js";
 
 const practice = { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" };
@@ -210,4 +213,112 @@ test("isValidPracticeTitle accepts non-empty titles and rejects empty ones", () 
   assert.equal(isValidPracticeTitle("  "), false);
   assert.equal(isValidPracticeTitle(""), false);
   assert.equal(isValidPracticeTitle(null), false);
+});
+
+const totalsData = {
+  practices: [
+    { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" },
+    { id: 2, title: "Conversor Markdown a PDF", dueDate: "2026-11-10" },
+    { id: 3, title: "Gestor de fitxers amb CLI", dueDate: "2026-12-12" },
+  ],
+  students: [
+    { id: 1, name: "Laia Ferrer Puig", group: "2DAM" },
+    { id: 2, name: "Marc Solé Rovira", group: "2DAM" },
+  ],
+  deliveries: [
+    { studentId: 1, practiceId: 1, date: "2026-10-13" },
+    { studentId: 1, practiceId: 2, date: "2026-11-16" },
+    { studentId: 2, practiceId: 1, date: "2026-10-21" },
+    { studentId: 2, practiceId: 2, date: "2026-11-09" },
+  ],
+};
+
+test("studentTotals counts delivered, late and pending practices for a student", () => {
+  assert.deepEqual(studentTotals(totalsData, 1), {
+    delivered: 1,
+    late: 1,
+    pending: 1,
+  });
+  assert.deepEqual(studentTotals(totalsData, 2), {
+    delivered: 1,
+    late: 1,
+    pending: 1,
+  });
+});
+
+test("studentTotals returns all pending when the student has no deliveries", () => {
+  assert.deepEqual(studentTotals(totalsData, 99), {
+    delivered: 0,
+    late: 0,
+    pending: 3,
+  });
+});
+
+test("studentTotals counts add up to the number of practices", () => {
+  for (const student of totalsData.students) {
+    const totals = studentTotals(totalsData, student.id);
+    assert.equal(
+      totals.delivered + totals.late + totals.pending,
+      totalsData.practices.length
+    );
+  }
+});
+
+test("studentTotals does not mutate the input data", () => {
+  const snapshot = JSON.parse(JSON.stringify(totalsData));
+  studentTotals(totalsData, 1);
+  assert.deepEqual(totalsData, snapshot);
+});
+
+const rateData = {
+  practices: [
+    { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" },
+    { id: 2, title: "Conversor Markdown a PDF", dueDate: "2026-11-10" },
+  ],
+  students: [
+    { id: 1, name: "Laia Ferrer Puig", group: "2DAM" },
+    { id: 2, name: "Marc Solé Rovira", group: "2DAM" },
+    { id: 3, name: "Núria Bosch Camps", group: "2DAM" },
+  ],
+  deliveries: [
+    { studentId: 1, practiceId: 1, date: "2026-10-13" },
+    { studentId: 2, practiceId: 1, date: "2026-10-21" },
+  ],
+};
+
+test("practiceRate returns the rounded percentage of students who delivered", () => {
+  assert.equal(practiceRate(rateData, 1), 67);
+  assert.equal(practiceRate(rateData, 2), 0);
+});
+
+test("practiceRate returns 100 when every student delivered", () => {
+  const data = {
+    ...rateData,
+    deliveries: [
+      ...rateData.deliveries,
+      { studentId: 3, practiceId: 1, date: "2026-10-15" },
+    ],
+  };
+  assert.equal(practiceRate(data, 1), 100);
+});
+
+test("practiceRate returns 0 when there are no students", () => {
+  assert.equal(practiceRate({ ...rateData, students: [] }, 1), 0);
+});
+
+test("daysRemaining returns a positive number when the due date is in the future", () => {
+  assert.equal(daysRemaining("2026-10-20", "2026-10-15"), 5);
+});
+
+test("daysRemaining returns 0 when the due date is today", () => {
+  assert.equal(daysRemaining("2026-10-15", "2026-10-15"), 0);
+});
+
+test("daysRemaining returns a negative number when the due date is in the past", () => {
+  assert.equal(daysRemaining("2026-10-10", "2026-10-15"), -5);
+});
+
+test("daysRemaining handles month and year boundaries", () => {
+  assert.equal(daysRemaining("2027-01-01", "2026-12-31"), 1);
+  assert.equal(daysRemaining("2026-03-01", "2026-02-28"), 1);
 });
