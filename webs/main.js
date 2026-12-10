@@ -12,8 +12,15 @@ const STATUS_ICONS = {
   "pending": "…",
 };
 
+const SAVE_ERROR_MESSAGE = "No s'han pogut desar les dades.";
+
 const statusMessage = document.getElementById("status-message");
 const tableContainer = document.getElementById("table-container");
+const studentForm = document.getElementById("student-form");
+const studentNameInput = document.getElementById("student-name");
+const studentGroupInput = document.getElementById("student-group");
+
+let currentData = null;
 
 function showMessage(text) {
   statusMessage.textContent = text;
@@ -50,6 +57,49 @@ function buildCell(delivery, practice) {
   return td;
 }
 
+function buildStudentRow(student, practices, deliveries) {
+  const row = document.createElement("tr");
+
+  const rowHeader = document.createElement("th");
+  rowHeader.scope = "row";
+
+  const nameCell = document.createElement("span");
+  nameCell.className = "student-name";
+  nameCell.textContent = student.name;
+  rowHeader.appendChild(nameCell);
+
+  const actions = document.createElement("span");
+  actions.className = "row-actions";
+
+  const editButton = document.createElement("button");
+  editButton.type = "button";
+  editButton.className = "action-button";
+  editButton.textContent = "Edita";
+  editButton.setAttribute("aria-label", `Edita ${student.name}`);
+  editButton.addEventListener("click", () => startEditing(rowHeader, student));
+
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.className = "action-button action-button-danger";
+  deleteButton.textContent = "Esborra";
+  deleteButton.setAttribute("aria-label", `Esborra ${student.name}`);
+  deleteButton.addEventListener("click", () => removeStudent(student));
+
+  actions.appendChild(editButton);
+  actions.appendChild(deleteButton);
+  rowHeader.appendChild(actions);
+  row.appendChild(rowHeader);
+
+  for (const practice of practices) {
+    const delivery =
+      deliveries.find(
+        (d) => d.studentId === student.id && d.practiceId === practice.id
+      ) ?? null;
+    row.appendChild(buildCell(delivery, practice));
+  }
+  return row;
+}
+
 function renderTable(data) {
   const { practices, students, deliveries } = data;
 
@@ -73,19 +123,7 @@ function renderTable(data) {
 
   const tbody = document.createElement("tbody");
   for (const student of students) {
-    const row = document.createElement("tr");
-    const rowHeader = document.createElement("th");
-    rowHeader.scope = "row";
-    rowHeader.textContent = student.name;
-    row.appendChild(rowHeader);
-    for (const practice of practices) {
-      const delivery =
-        deliveries.find(
-          (d) => d.studentId === student.id && d.practiceId === practice.id
-        ) ?? null;
-      row.appendChild(buildCell(delivery, practice));
-    }
-    tbody.appendChild(row);
+    tbody.appendChild(buildStudentRow(student, practices, deliveries));
   }
   table.appendChild(tbody);
 
@@ -94,15 +132,127 @@ function renderTable(data) {
   tableContainer.hidden = false;
 }
 
+function render(data) {
+  currentData = data;
+  if (data.students.length === 0) {
+    showMessage("No hi ha cap estudiant. Afegiu-ne un amb el formulari «Afegir alumne».");
+    return;
+  }
+  renderTable(data);
+}
+
+/**
+ * Sends a write request to the API and redraws the page with the data
+ * the server responded with. Returns true on success.
+ * @param {string} method
+ * @param {string} path
+ * @param {object | null} body
+ */
+async function sendRequest(method, path, body) {
+  try {
+    const response = await fetch(path, {
+      method,
+      cache: "no-store",
+      headers: body !== null ? { "Content-Type": "application/json" } : undefined,
+      body: body !== null ? JSON.stringify(body) : undefined,
+    });
+    if (!response.ok) return false;
+    const data = await response.json();
+    render(data);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function startEditing(rowHeader, student) {
+  rowHeader.replaceChildren();
+
+  const form = document.createElement("form");
+  form.className = "edit-form";
+
+  const nameLabel = document.createElement("label");
+  nameLabel.className = "visually-hidden";
+  nameLabel.textContent = "Nom";
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.value = student.name;
+  nameInput.required = true;
+  nameLabel.htmlFor = nameInput.id = `edit-name-${student.id}`;
+
+  const groupLabel = document.createElement("label");
+  groupLabel.className = "visually-hidden";
+  groupLabel.textContent = "Grup";
+  const groupInput = document.createElement("input");
+  groupInput.type = "text";
+  groupInput.value = student.group;
+  groupLabel.htmlFor = groupInput.id = `edit-group-${student.id}`;
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "submit";
+  saveButton.className = "button";
+  saveButton.textContent = "Desa";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.className = "button button-secondary";
+  cancelButton.textContent = "Cancel·la";
+  cancelButton.addEventListener("click", () => {
+    if (currentData) render(currentData);
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const ok = await sendRequest(
+      "PUT",
+      `/api/students/${student.id}`,
+      { name: nameInput.value, group: groupInput.value }
+    );
+    if (!ok) showMessage(SAVE_ERROR_MESSAGE);
+  });
+
+  form.appendChild(nameLabel);
+  form.appendChild(nameInput);
+  form.appendChild(groupLabel);
+  form.appendChild(groupInput);
+  form.appendChild(saveButton);
+  form.appendChild(cancelButton);
+  rowHeader.appendChild(form);
+  nameInput.focus();
+}
+
+async function removeStudent(student) {
+  const confirmed = window.confirm(
+    `Esborrar ${student.name} i totes les seves lliuraments?`
+  );
+  if (!confirmed) return;
+  const ok = await sendRequest("DELETE", `/api/students/${student.id}`, null);
+  if (!ok) showMessage(SAVE_ERROR_MESSAGE);
+}
+
 async function loadData() {
   try {
     const response = await fetch("/api/data", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    renderTable(data);
+    render(data);
   } catch {
     showMessage("No s'han pogut carregar les dades.");
   }
 }
+
+studentForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const ok = await sendRequest("POST", "/api/students", {
+    name: studentNameInput.value,
+    group: studentGroupInput.value,
+  });
+  if (ok) {
+    studentForm.reset();
+    studentNameInput.focus();
+  } else {
+    showMessage(SAVE_ERROR_MESSAGE);
+  }
+});
 
 loadData();

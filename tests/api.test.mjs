@@ -54,3 +54,153 @@ test("a request for a file outside webs/ responds 404", async (t) => {
   assert.equal(typeof body.error, "string");
   assert.ok(body.error.length > 0);
 });
+
+async function getData(base) {
+  const response = await fetch(`${base}/api/data`);
+  assert.equal(response.status, 200);
+  return response.json();
+}
+
+test("POST /api/students responds 201 with the created student and the full updated data", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/students`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Júlia Vidal", group: "2DAW" }),
+  });
+  assert.equal(response.status, 201);
+  const body = await response.json();
+  const expectedId = Math.max(...before.students.map((s) => s.id)) + 1;
+  assert.deepEqual(body.student, { id: expectedId, name: "Júlia Vidal", group: "2DAW" });
+  assert.deepEqual(body.students, [...before.students, body.student]);
+  assert.deepEqual(body.practices, before.practices);
+  assert.deepEqual(body.deliveries, before.deliveries);
+});
+
+test("POST /api/students with an empty name responds 400 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/students`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "   ", group: "2DAM" }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("POST /api/students with a missing name responds 400 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/students`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ group: "2DAM" }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("PUT /api/students/:id responds 200 with the full updated data", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const id = before.students[0].id;
+  const response = await fetch(`${base}/api/students/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Nom Nou", group: "2DAW" }),
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  const expectedStudents = before.students.map((s) =>
+    s.id === id ? { ...s, name: "Nom Nou", group: "2DAW" } : s
+  );
+  assert.deepEqual(body.students, expectedStudents);
+  assert.deepEqual(body.practices, before.practices);
+  assert.deepEqual(body.deliveries, before.deliveries);
+});
+
+test("PUT /api/students/:id with an empty name responds 400 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const id = before.students[0].id;
+  const response = await fetch(`${base}/api/students/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "", group: "2DAW" }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("PUT /api/students/:id with a missing id responds 404 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const missingId = Math.max(...before.students.map((s) => s.id)) + 100;
+  const response = await fetch(`${base}/api/students/${missingId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Nom Nou", group: "2DAW" }),
+  });
+  assert.equal(response.status, 404);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("DELETE /api/students/:id responds 200 and removes the student and their deliveries", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const id = before.students[0].id;
+  const response = await fetch(`${base}/api/students/${id}`, { method: "DELETE" });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.deepEqual(
+    body.students,
+    before.students.filter((s) => s.id !== id)
+  );
+  assert.deepEqual(
+    body.deliveries,
+    before.deliveries.filter((d) => d.studentId !== id)
+  );
+  assert.deepEqual(body.practices, before.practices);
+  assert.ok(!body.deliveries.some((d) => d.studentId === id));
+});
+
+test("DELETE /api/students/:id with a missing id responds 404 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const missingId = Math.max(...before.students.map((s) => s.id)) + 100;
+  const response = await fetch(`${base}/api/students/${missingId}`, { method: "DELETE" });
+  assert.equal(response.status, 404);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("a request body larger than 100 kB responds 400", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/students`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "a".repeat(100 * 1024 + 1), group: "2DAM" }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
