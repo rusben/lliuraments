@@ -4,6 +4,7 @@ import {
   studentTotals,
   practiceRate,
   daysRemaining,
+  daysLabel,
 } from "./lliuraments.js";
 
 const STATUS_LABELS = {
@@ -258,10 +259,11 @@ function buildPracticeHeader(practice, data) {
   const days = daysRemaining(practice.dueDate, todayIso());
   const stats = document.createElement("span");
   stats.className = "practice-stats";
-  stats.textContent = `Lliurats: ${rate}% · Queden ${days} dies`;
+  const deadline = daysLabel(days);
+  stats.textContent = `Lliurats: ${rate}% · ${deadline}`;
   stats.setAttribute(
     "aria-label",
-    `${practice.title}: ${rate}% de lliuraments, ${days} dies per a la data límit`
+    `${practice.title}: ${rate}% de lliuraments, ${deadline.toLowerCase()}`
   );
   th.appendChild(stats);
 
