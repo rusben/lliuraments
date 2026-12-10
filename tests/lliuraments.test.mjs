@@ -9,6 +9,7 @@ import {
   addPractice,
   updatePractice,
   deletePractice,
+  markDelivery,
   isValidDueDate,
   isValidPracticeTitle,
 } from "../webs/lliuraments.js";
@@ -148,6 +149,26 @@ test("deletePractice removes the practice and its deliveries", () => {
 test("deletePractice returns null when the id does not exist", () => {
   const deliveries = [{ studentId: 1, practiceId: 1, date: "2026-10-13" }];
   assert.equal(deletePractice(practices, deliveries, 99), null);
+});
+
+const markedDeliveries = [
+  { studentId: 1, practiceId: 1, date: "2026-10-13" },
+  { studentId: 2, practiceId: 1, date: "2026-10-21" },
+];
+
+test("markDelivery adds the delivery to the list and returns it", () => {
+  const result = markDelivery(markedDeliveries, 1, 2, "2026-11-12");
+  assert.deepEqual(result.delivery, { studentId: 1, practiceId: 2, date: "2026-11-12" });
+  assert.deepEqual(result.deliveries, [
+    ...markedDeliveries,
+    { studentId: 1, practiceId: 2, date: "2026-11-12" },
+  ]);
+  assert.equal(markedDeliveries.length, 2);
+});
+
+test("markDelivery returns null when the pair already exists", () => {
+  assert.equal(markDelivery(markedDeliveries, 1, 1, "2026-10-20"), null);
+  assert.equal(markedDeliveries.length, 2);
 });
 
 test("isValidDueDate accepts real YYYY-MM-DD dates", () => {

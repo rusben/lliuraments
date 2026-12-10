@@ -383,3 +383,152 @@ test("DELETE /api/practices/:id with a missing id responds 404 and changes nothi
   assert.ok(body.error.length > 0);
   assert.deepEqual(await getData(base), before);
 });
+
+test("POST /api/deliveries responds 201 with the created delivery and the full updated data", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const studentId = before.students[3].id;
+  const practiceId = before.practices[1].id;
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ studentId, practiceId, date: "2026-11-12" }),
+  });
+  assert.equal(response.status, 201);
+  const body = await response.json();
+  assert.deepEqual(body.delivery, { studentId, practiceId, date: "2026-11-12" });
+  assert.deepEqual(body.deliveries, [...before.deliveries, body.delivery]);
+  assert.deepEqual(body.students, before.students);
+  assert.deepEqual(body.practices, before.practices);
+});
+
+test("POST /api/deliveries with a malformed date responds 400 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      studentId: before.students[3].id,
+      practiceId: before.practices[1].id,
+      date: "12/11/2026",
+    }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("POST /api/deliveries with a missing date responds 400 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      studentId: before.students[3].id,
+      practiceId: before.practices[1].id,
+    }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("POST /api/deliveries with a missing studentId responds 400 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ practiceId: before.practices[1].id, date: "2026-11-12" }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("POST /api/deliveries with a non-integer practiceId responds 400 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      studentId: before.students[3].id,
+      practiceId: "2",
+      date: "2026-11-12",
+    }),
+  });
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("POST /api/deliveries with a missing student responds 404 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const missingStudentId = Math.max(...before.students.map((s) => s.id)) + 100;
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      studentId: missingStudentId,
+      practiceId: before.practices[1].id,
+      date: "2026-11-12",
+    }),
+  });
+  assert.equal(response.status, 404);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("POST /api/deliveries with a missing practice responds 404 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const missingPracticeId = Math.max(...before.practices.map((p) => p.id)) + 100;
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      studentId: before.students[3].id,
+      practiceId: missingPracticeId,
+      date: "2026-11-12",
+    }),
+  });
+  assert.equal(response.status, 404);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});
+
+test("POST /api/deliveries for a pair that already exists responds 409 and changes nothing", async (t) => {
+  const base = await startTestServer(t);
+  const before = await getData(base);
+  const existing = before.deliveries[0];
+  const response = await fetch(`${base}/api/deliveries`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      studentId: existing.studentId,
+      practiceId: existing.practiceId,
+      date: "2026-11-12",
+    }),
+  });
+  assert.equal(response.status, 409);
+  const body = await response.json();
+  assert.equal(typeof body.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.deepEqual(await getData(base), before);
+});

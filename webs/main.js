@@ -32,7 +32,7 @@ function showMessage(text) {
   tableContainer.replaceChildren();
 }
 
-function buildCell(delivery, practice) {
+function buildCell(delivery, practice, student) {
   const status = cellStatus(delivery, practice);
   const td = document.createElement("td");
   td.dataset.label = practice.title;
@@ -52,12 +52,74 @@ function buildCell(delivery, practice) {
     date.className = "cell-date";
     date.textContent = formatDate(delivery.date);
     td.appendChild(date);
+  } else {
+    const markButton = document.createElement("button");
+    markButton.type = "button";
+    markButton.className = "mark-button";
+    markButton.textContent = "Marcar";
+    markButton.setAttribute(
+      "aria-label",
+      `Marcar el lliurament de ${student.name} a ${practice.title}`
+    );
+    markButton.addEventListener("click", () => startMarking(td, student, practice));
+    td.appendChild(markButton);
   }
 
   const parts = [STATUS_LABELS[status]];
   if (delivery) parts.push(formatDate(delivery.date));
   td.setAttribute("aria-label", `${practice.title}: ${parts.join(", ")}`);
   return td;
+}
+
+/**
+ * Replaces a pending cell with an inline form to mark the delivery date.
+ * @param {HTMLTableCellElement} td
+ * @param {{ id: number, name: string, group: string }} student
+ * @param {{ id: number, title: string, dueDate: string }} practice
+ */
+function startMarking(td, student, practice) {
+  td.replaceChildren();
+
+  const form = document.createElement("form");
+  form.className = "mark-form";
+
+  const dateLabel = document.createElement("label");
+  dateLabel.className = "visually-hidden";
+  dateLabel.textContent = "Data";
+  const dateInput = document.createElement("input");
+  dateInput.type = "date";
+  dateInput.required = true;
+  dateLabel.htmlFor = dateInput.id = `mark-date-${student.id}-${practice.id}`;
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "submit";
+  saveButton.className = "button";
+  saveButton.textContent = "Desa";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.className = "button button-secondary";
+  cancelButton.textContent = "Cancel·la";
+  cancelButton.addEventListener("click", () => {
+    if (currentData) render(currentData);
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const ok = await sendRequest("POST", "/api/deliveries", {
+      studentId: student.id,
+      practiceId: practice.id,
+      date: dateInput.value,
+    });
+    if (!ok) showMessage(SAVE_ERROR_MESSAGE);
+  });
+
+  form.appendChild(dateLabel);
+  form.appendChild(dateInput);
+  form.appendChild(saveButton);
+  form.appendChild(cancelButton);
+  td.appendChild(form);
+  dateInput.focus();
 }
 
 function buildStudentRow(student, practices, deliveries) {
@@ -98,7 +160,7 @@ function buildStudentRow(student, practices, deliveries) {
       deliveries.find(
         (d) => d.studentId === student.id && d.practiceId === practice.id
       ) ?? null;
-    row.appendChild(buildCell(delivery, practice));
+    row.appendChild(buildCell(delivery, practice, student));
   }
   return row;
 }

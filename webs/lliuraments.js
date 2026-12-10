@@ -150,3 +150,23 @@ export function deletePractice(practices, deliveries, id) {
     deliveries: deliveries.filter((delivery) => delivery.practiceId !== id),
   };
 }
+
+/**
+ * Marks a delivery for the (studentId, practiceId) pair. A pair can only
+ * have one delivery: when it already exists, the cell is locked.
+ * @param {{ studentId: number, practiceId: number, date: string }[]} deliveries
+ * @param {number} studentId
+ * @param {number} practiceId
+ * @param {string} date
+ * @returns {{ deliveries: { studentId: number, practiceId: number, date: string }[], delivery: { studentId: number, practiceId: number, date: string } } | null}
+ *   The new list and the created delivery, or null when the pair already exists.
+ */
+export function markDelivery(deliveries, studentId, practiceId, date) {
+  const exists = deliveries.some(
+    (delivery) =>
+      delivery.studentId === studentId && delivery.practiceId === practiceId
+  );
+  if (exists) return null;
+  const delivery = { studentId, practiceId, date };
+  return { deliveries: [...deliveries, delivery], delivery };
+}
