@@ -4,7 +4,7 @@ This file documents the OpenCode harness of this project: how tasks are organize
 
 ## When the task flow runs
 
-The task flow runs **only** when the user invokes `/next-task` or explicitly asks to continue the development of tasks.
+The task flow runs **only** when the user invokes `/next-task` or `/run-tasks`, or explicitly asks to continue the development of tasks.
 
 For normal prompts (greetings, questions, debugging, explanations), respond normally and **never** touch the `## Tasks` section of `PLAN.md` or the files in `tasks/`.
 
@@ -31,6 +31,15 @@ For normal prompts (greetings, questions, debugging, explanations), respond norm
 6. If the validation fails, set the status back to `N:[ready]`, write the reason on the line below the task in `PLAN.md`, do not commit, and stop.
 
 Never work on more than one task: after this task, always stop and write the report, even if other tasks are ready.
+
+## The /run-tasks flow
+
+`/run-tasks` (defined in `.agents/commands/run-tasks.md`) runs the `/next-task` workflow in a loop, without changing or duplicating its rules:
+
+- Each cycle implements exactly one task, following the steps of `/next-task`. The "stop after this task" rule ends one cycle, not the loop: after a task is done, start the next cycle.
+- Re-read `PLAN.md` before and after every cycle.
+- Stop when there are no `[ready]` tasks, as soon as a cycle fails, or after `$ARGUMENTS` completed tasks (10 if no number is given).
+- At the end, print a summary: tasks done in this run, the task that failed (if any) and what is left.
 
 ## Agents
 
