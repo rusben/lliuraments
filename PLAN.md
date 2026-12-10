@@ -86,5 +86,8 @@ Two notes before we start: (1) I have understood that the app does not *open* th
 ## Tasks
 
 1:[done] T01 · Server skeleton and read-only table · tasks/T01-server-skeleton-and-read-only-table.md
-2:[ready] T02 · Manage students · tasks/T02-manage-students.md
+2:[done] T02 · Manage students · tasks/T02-manage-students.md
 3:[ready] T03 · Manage deliverables · tasks/T03-manage-deliverables.md
+4:[backlog] T04 · Mark a delivery · tasks/T04-mark-a-delivery.md
+5:[backlog] T05 · Undo a delivery · tasks/T05-undo-a-delivery.md
+6:[backlog] T06 · Polished product · tasks/T06-polished-product.md

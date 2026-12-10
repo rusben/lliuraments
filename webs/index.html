@@ -17,6 +17,21 @@
         <p id="status-message" class="message" role="status">Carregant les dades…</p>
         <div id="table-container" class="table-container" hidden></div>
       </section>
+
+      <section class="card" aria-labelledby="afegir-alumne-titol">
+        <h2 id="afegir-alumne-titol">Afegir alumne</h2>
+        <form id="student-form" class="student-form">
+          <div class="field">
+            <label for="student-name">Nom</label>
+            <input id="student-name" name="name" type="text" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="student-group">Grup</label>
+            <input id="student-group" name="group" type="text" autocomplete="off">
+          </div>
+          <button type="submit" class="button">Afegir</button>
+        </form>
+      </section>
     </main>
 
     <footer class="site-footer">
