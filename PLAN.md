@@ -8,22 +8,21 @@ A web app that lets a teacher keep track of their class's project deliverables. 
 
 ```
 lliuraments/
-├── server.js              # HTTP server: static files + /api routes (only node:http and node:fs)
-├── package.json           # "start": "node server.js" (no dependencies, no build step)
-├── core/
-│   └── model.js           # Pure business logic (ESM): CRUD, delivery status, counters, percentages
+├── server.js                  # HTTP server: serves webs/ + JSON API under /api (only Node built-in modules)
+├── package.json               # "type": "module"; scripts: "test": "node --test", "start": "node server.js" (no dependencies)
 ├── webs/
-│   ├── index.html         # Single page of the app
-│   ├── styles.css         # Clean, mobile-friendly design
-│   └── app.js             # Client: fetch to /api and DOM rendering (no framework)
+│   ├── index.html             # Single page of the app
+│   ├── styles.css             # Clean, mobile-friendly design
+│   ├── main.js                # Client: fetch to /api and DOM rendering (no framework)
+│   └── lliuraments.js         # Pure app logic (ESM), used by both the page and the server
 ├── data/
-│   └── lliuraments.json   # Data file (created/updated by server.js)
-└── test/
-    ├── model.test.js      # Unit tests for core/model.js
-    └── server.test.js     # End-to-end API tests against a temporary server
+│   └── lliuraments.json       # Data file (created/updated by server.js)
+└── tests/
+    ├── lliuraments.test.mjs   # Unit tests for webs/lliuraments.js (node:test, node:assert)
+    └── api.test.mjs           # API tests: createServer on port 0 with a temporary copy of the data
 ```
 
-`core/model.js` is imported both by `server.js` and by `webs/app.js` (relative path `../core/model.js`), so the same logic is used in the browser and in Node tests without installing anything.
+`webs/lliuraments.js` is imported both by `server.js` and by `webs/main.js` (relative path `../webs/lliuraments.js`), so the same logic is used in the browser and in Node tests without installing anything. No web file lives at the repository root.
 
 ## Data model
 
@@ -37,7 +36,7 @@ lliuraments/
 }
 ```
 
-Invariants (enforced in `core/model.js`):
+Invariants (enforced in `webs/lliuraments.js`):
 - A delivery is uniquely identified by the pair `(studentId, practiceId)`; there can only be one per pair.
 - Cell status is derived, not stored: `date ≤ dueDate` → **on time**, `date > dueDate` → **late**, no delivery → **pending**.
 - A marked delivery is locked: the API rejects any change unless the delivery is deleted first (the UI's "undo" button does exactly that, after confirmation).
@@ -63,8 +62,8 @@ Errors: `404` for non-existent ids, `400` for invalid payloads (missing or malfo
 ## Testing strategy
 
 **Automated tests** (`node --test`, no dependencies, run with `npm test`):
-- `test/model.test.js` (unit): on-time/late/pending status depending on the date relative to the deadline (including same-day and month/year boundaries); lock (reject marking an already-marked cell); cascade delete of deliveries when deleting a student or deliverable; per-student counters and per-deliverable percentages; sequential integer ids; add/update/delete of students and deliverables.
-- `test/server.test.js` (integration): start the server on an ephemeral port with a temporary data file and make real HTTP requests: correct status codes (`200/201/400/404/409`), persistence (data survives after a restart), and that `/api` never returns HTML and static files never escape from `webs/` (no path traversal).
+- `tests/lliuraments.test.mjs` (unit): on-time/late/pending status depending on the date relative to the deadline (including same-day and month/year boundaries); lock (reject marking an already-marked cell); cascade delete of deliveries when deleting a student or deliverable; per-student counters and per-deliverable percentages; sequential integer ids; add/update/delete of students and deliverables.
+- `tests/api.test.mjs` (integration): start the server on an ephemeral port with a temporary data file and make real HTTP requests: correct status codes (`200/201/400/404/409`), persistence (data survives after a restart), and that `/api` never returns HTML and static files never escape from `webs/` (no path traversal).
 
 **Manual testing** (checklist, not automatable):
 - Visual design on mobile and desktop (table scrolls horizontally without breaking the layout).
@@ -83,3 +82,9 @@ Errors: `404` for non-existent ids, `400` for invalid payloads (missing or malfo
 ---
 
 Two notes before we start: (1) I have understood that the app does not *open* the browser automatically, it is *accessible* at `http://localhost:3000` (auto-opening would require depending on `child_process`, which I don't like if we can avoid it; say the word if you want it anyway). (2) I have kept `data/lliuraments.json` inside the repository as you indicated; if you prefer to keep the data out of git, we can add it to `.gitignore`.
+
+## Tasks
+
+1:[done] T01 · Server skeleton and read-only table · tasks/T01-server-skeleton-and-read-only-table.md
+2:[ready] T02 · Manage students · tasks/T02-manage-students.md
+3:[ready] T03 · Manage deliverables · tasks/T03-manage-deliverables.md
