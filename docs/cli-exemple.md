@@ -93,4 +93,38 @@ A `data/lliuraments.json`, la Laia (id 1) i el Marc (id 2) han lliurat les pràc
 
 ## Model local (pas 9)
 
-No l'he fet: és opcional i en aquest ordinador no hi ha Ollama instal·lat.
+Les mateixes dues preguntes amb Ollama i el model local d'aquesta edició (`lfm3:1.7b-q4_K_M`, 1,1 GB), sense canviar cap línia de codi. Només canvia `cli/settings.env`:
+
+```ini
+# Proxy del curs
+# OPENAI_BASE_URL="https://agents.ieti.site/v1/chat/completions"
+# OPENAI_API_KEY="<la teva clau>"
+# OPENAI_MODEL="active-model"
+TEMPERATURE=0
+MAX_TOKENS=2500
+
+# Ollama local
+OPENAI_BASE_URL="http://127.0.0.1:11434/v1/chat/completions"
+OPENAI_MODEL="lfm3:1.7b-q4_K_M"
+OPENAI_API_KEY=""
+```
+
+**Pregunta 1**, «Quantes pràctiques té pendents la Laia?»:
+
+> Laia té pendent una pràctica: "Gestor de fitxers amb CLI", que és el seu veniu el 12 de desembre de 2026.
+
+**Pregunta 2**, «Quines pràctiques els falten a la Laia i al Marc?»:
+
+> Tot both de les dos tenen una pràctica pendent:
+> - **Laia**: Gestor de fitxers amb CLI (due el 2026-12-12)
+> - **Marc**: Gestor de fitxers amb CLI (due el 2026-12-12)
+
+| | Servidor del curs (`active-model`) | Ollama (`lfm3:1.7b-q4_K_M`) |
+|---|---|---|
+| Crides al model | 3 a cada pregunta | 3 a cada pregunta |
+| Crides a funcions | Les mateixes, amb els mateixos arguments | Les mateixes, amb els mateixos arguments |
+| Dades de la resposta | Correctes | Correctes |
+| Redacció | Català correcte, dates en format DD/MM/AAAA | Català amb errors i paraules en anglès («Tot both», «due»), data en format AAAA-MM-DD |
+| Temps | 2,8 s i 3,9 s | 7,4 s i 7,4 s (CPU, sense GPU) |
+
+**Què he observat.** El model petit fa servir les funcions igual de bé: demana primer `get_student_by_name`, després `get_pending_practices` amb l'`id` correcte, i a la segona pregunta fa dues crides a cada resposta. Les dades són correctes perquè surten de les funcions, no del model. On es nota la diferència és en el text final: el model local barreja l'anglès amb el català i no reformata la data. També és unes dues vegades més lent en aquest ordinador, que no té GPU. No ha fet cap volta de més ni ha tornat cap resposta buida.
