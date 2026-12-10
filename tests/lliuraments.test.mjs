@@ -6,6 +6,11 @@ import {
   addStudent,
   updateStudent,
   deleteStudent,
+  addPractice,
+  updatePractice,
+  deletePractice,
+  isValidDueDate,
+  isValidPracticeTitle,
 } from "../webs/lliuraments.js";
 
 const practice = { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" };
@@ -83,4 +88,90 @@ test("deleteStudent removes the student and their deliveries", () => {
 test("deleteStudent returns null when the id does not exist", () => {
   const deliveries = [{ studentId: 1, practiceId: 1, date: "2026-10-13" }];
   assert.equal(deleteStudent(students, deliveries, 99), null);
+});
+
+const practices = [
+  { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" },
+  { id: 2, title: "Conversor Markdown a PDF", dueDate: "2026-11-10" },
+];
+
+test("addPractice creates a practice with id = max existing id + 1", () => {
+  const result = addPractice(practices, "Gestor de fitxers amb CLI", "2026-12-12");
+  assert.deepEqual(result.practice, {
+    id: 3,
+    title: "Gestor de fitxers amb CLI",
+    dueDate: "2026-12-12",
+  });
+  assert.equal(result.practices.length, 3);
+  assert.deepEqual(result.practices[2], result.practice);
+  assert.deepEqual(practices[0], { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" });
+});
+
+test("addPractice uses id 1 when the list is empty", () => {
+  const result = addPractice([], "Pràctica Nova", "2027-01-31");
+  assert.deepEqual(result.practice, { id: 1, title: "Pràctica Nova", dueDate: "2027-01-31" });
+  assert.deepEqual(result.practices, [result.practice]);
+});
+
+test("updatePractice changes the title and the due date of the practice with the given id", () => {
+  const result = updatePractice(practices, 2, "Conversor Markdown", "2026-11-20");
+  assert.deepEqual(result.practice, {
+    id: 2,
+    title: "Conversor Markdown",
+    dueDate: "2026-11-20",
+  });
+  assert.deepEqual(result.practices, [
+    { id: 1, title: "Calculadora RPN", dueDate: "2026-10-15" },
+    { id: 2, title: "Conversor Markdown", dueDate: "2026-11-20" },
+  ]);
+});
+
+test("updatePractice returns null when the id does not exist", () => {
+  assert.equal(updatePractice(practices, 99, "Nova", "2027-01-31"), null);
+});
+
+test("deletePractice removes the practice and its deliveries", () => {
+  const deliveries = [
+    { studentId: 1, practiceId: 1, date: "2026-10-13" },
+    { studentId: 2, practiceId: 1, date: "2026-10-21" },
+    { studentId: 2, practiceId: 2, date: "2026-11-09" },
+  ];
+  const result = deletePractice(practices, deliveries, 1);
+  assert.deepEqual(result.practices, [
+    { id: 2, title: "Conversor Markdown a PDF", dueDate: "2026-11-10" },
+  ]);
+  assert.deepEqual(result.deliveries, [
+    { studentId: 2, practiceId: 2, date: "2026-11-09" },
+  ]);
+});
+
+test("deletePractice returns null when the id does not exist", () => {
+  const deliveries = [{ studentId: 1, practiceId: 1, date: "2026-10-13" }];
+  assert.equal(deletePractice(practices, deliveries, 99), null);
+});
+
+test("isValidDueDate accepts real YYYY-MM-DD dates", () => {
+  assert.equal(isValidDueDate("2026-10-15"), true);
+  assert.equal(isValidDueDate("2024-02-29"), true);
+  assert.equal(isValidDueDate("2026-12-31"), true);
+});
+
+test("isValidDueDate rejects malformed or non-existent dates", () => {
+  assert.equal(isValidDueDate("2026-2-3"), false);
+  assert.equal(isValidDueDate("15/10/2026"), false);
+  assert.equal(isValidDueDate("2026-13-01"), false);
+  assert.equal(isValidDueDate("2026-02-30"), false);
+  assert.equal(isValidDueDate("2023-02-29"), false);
+  assert.equal(isValidDueDate("2026-00-10"), false);
+  assert.equal(isValidDueDate("2026-10-00"), false);
+  assert.equal(isValidDueDate(""), false);
+  assert.equal(isValidDueDate(null), false);
+  assert.equal(isValidDueDate(20261015), false);
+});
+
+test("isValidPracticeTitle accepts non-empty titles and rejects empty ones", () => {
+  assert.equal(isValidPracticeTitle("Calculadora RPN"), true);
+  assert.equal(isValidPracticeTitle("  "), false);
+  assert.equal(isValidPracticeTitle(""), false);
+  assert.equal(isValidPracticeTitle(null), false);
 });

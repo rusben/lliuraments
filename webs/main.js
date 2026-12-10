@@ -19,6 +19,9 @@ const tableContainer = document.getElementById("table-container");
 const studentForm = document.getElementById("student-form");
 const studentNameInput = document.getElementById("student-name");
 const studentGroupInput = document.getElementById("student-group");
+const practiceForm = document.getElementById("practice-form");
+const practiceTitleInput = document.getElementById("practice-title");
+const practiceDueDateInput = document.getElementById("practice-due-date");
 
 let currentData = null;
 
@@ -100,6 +103,47 @@ function buildStudentRow(student, practices, deliveries) {
   return row;
 }
 
+function buildPracticeHeader(practice) {
+  const th = document.createElement("th");
+  th.scope = "col";
+
+  const title = document.createElement("span");
+  title.className = "practice-title";
+  title.textContent = practice.title;
+  th.appendChild(title);
+
+  const meta = document.createElement("span");
+  meta.className = "practice-meta";
+
+  const dueDate = document.createElement("span");
+  dueDate.className = "practice-due-date";
+  dueDate.textContent = formatDate(practice.dueDate);
+  meta.appendChild(dueDate);
+
+  const actions = document.createElement("span");
+  actions.className = "practice-actions";
+
+  const editButton = document.createElement("button");
+  editButton.type = "button";
+  editButton.className = "action-button";
+  editButton.textContent = "Edita";
+  editButton.setAttribute("aria-label", `Edita ${practice.title}`);
+  editButton.addEventListener("click", () => startEditingPractice(th, practice));
+
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.className = "action-button action-button-danger";
+  deleteButton.textContent = "Esborra";
+  deleteButton.setAttribute("aria-label", `Esborra ${practice.title}`);
+  deleteButton.addEventListener("click", () => removePractice(practice));
+
+  actions.appendChild(editButton);
+  actions.appendChild(deleteButton);
+  meta.appendChild(actions);
+  th.appendChild(meta);
+  return th;
+}
+
 function renderTable(data) {
   const { practices, students, deliveries } = data;
 
@@ -113,10 +157,7 @@ function renderTable(data) {
   corner.textContent = "Estudiant";
   headRow.appendChild(corner);
   for (const practice of practices) {
-    const th = document.createElement("th");
-    th.scope = "col";
-    th.textContent = practice.title;
-    headRow.appendChild(th);
+    headRow.appendChild(buildPracticeHeader(practice));
   }
   thead.appendChild(headRow);
   table.appendChild(thead);
@@ -230,6 +271,72 @@ async function removeStudent(student) {
   if (!ok) showMessage(SAVE_ERROR_MESSAGE);
 }
 
+function startEditingPractice(th, practice) {
+  th.replaceChildren();
+
+  const form = document.createElement("form");
+  form.className = "edit-form edit-form-practice";
+
+  const titleLabel = document.createElement("label");
+  titleLabel.className = "visually-hidden";
+  titleLabel.textContent = "Títol";
+  const titleInput = document.createElement("input");
+  titleInput.type = "text";
+  titleInput.value = practice.title;
+  titleInput.required = true;
+  titleLabel.htmlFor = titleInput.id = `edit-practice-title-${practice.id}`;
+
+  const dueDateLabel = document.createElement("label");
+  dueDateLabel.className = "visually-hidden";
+  dueDateLabel.textContent = "Data límit";
+  const dueDateInput = document.createElement("input");
+  dueDateInput.type = "date";
+  dueDateInput.value = practice.dueDate;
+  dueDateInput.required = true;
+  dueDateLabel.htmlFor = dueDateInput.id = `edit-practice-due-date-${practice.id}`;
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "submit";
+  saveButton.className = "button";
+  saveButton.textContent = "Desa";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.className = "button button-secondary";
+  cancelButton.textContent = "Cancel·la";
+  cancelButton.addEventListener("click", () => {
+    if (currentData) render(currentData);
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const ok = await sendRequest(
+      "PUT",
+      `/api/practices/${practice.id}`,
+      { title: titleInput.value, dueDate: dueDateInput.value }
+    );
+    if (!ok) showMessage(SAVE_ERROR_MESSAGE);
+  });
+
+  form.appendChild(titleLabel);
+  form.appendChild(titleInput);
+  form.appendChild(dueDateLabel);
+  form.appendChild(dueDateInput);
+  form.appendChild(saveButton);
+  form.appendChild(cancelButton);
+  th.appendChild(form);
+  titleInput.focus();
+}
+
+async function removePractice(practice) {
+  const confirmed = window.confirm(
+    `Esborrar ${practice.title} i totes les seves lliuraments?`
+  );
+  if (!confirmed) return;
+  const ok = await sendRequest("DELETE", `/api/practices/${practice.id}`, null);
+  if (!ok) showMessage(SAVE_ERROR_MESSAGE);
+}
+
 async function loadData() {
   try {
     const response = await fetch("/api/data", { cache: "no-store" });
@@ -250,6 +357,20 @@ studentForm.addEventListener("submit", async (event) => {
   if (ok) {
     studentForm.reset();
     studentNameInput.focus();
+  } else {
+    showMessage(SAVE_ERROR_MESSAGE);
+  }
+});
+
+practiceForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const ok = await sendRequest("POST", "/api/practices", {
+    title: practiceTitleInput.value,
+    dueDate: practiceDueDateInput.value,
+  });
+  if (ok) {
+    practiceForm.reset();
+    practiceTitleInput.focus();
   } else {
     showMessage(SAVE_ERROR_MESSAGE);
   }

@@ -106,6 +106,29 @@ main {
   white-space: normal;
 }
 
+.practice-title {
+  display: block;
+}
+
+.practice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.practice-due-date {
+  white-space: nowrap;
+}
+
+.practice-actions {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
 .delivery-table tbody th[scope="row"] {
   max-width: 280px;
   font-weight: 600;
@@ -266,6 +289,15 @@ main {
   padding: var(--space-1) var(--space-3);
 }
 
+.edit-form-practice {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.edit-form-practice input {
+  width: 100%;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -317,6 +349,12 @@ main {
     border-radius: var(--radius);
     font-weight: 600;
     color: var(--color-text);
+  }
+
+  .practice-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
   }
 
   .delivery-table tbody tr {
