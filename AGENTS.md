@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file documents the OpenCode harness of this project: how tasks are organized and executed, which agents, commands and skills exist, and the rules of the code. The harness lives in `.agents/`, and the `.opencode` symlink at the repository root points to it so OpenCode picks it up.
+This file documents the OpenCode harness of this project: how tasks are organized and executed, which agents, commands and skills exist, and the rules of the code. The harness lives in `.agents/`, and the `.opencode` symlink at the repository root points to it so OpenCode picks it up. The project configuration is in `opencode.json`: the default agent is `build`, `git push` always asks first, and the local `deliveries` MCP server is registered there (see MCPs below).
 
 ## When the task flow runs
 
@@ -82,5 +82,8 @@ Defined in `.agents/skills/`:
 
 # MCPs
 - GitHub MCP: configured globally; the token is read from ~/.secrets/github_token. Never write the token in any file.
-- Playwright MCP: available to inspect, debug and interact with websites.
+- Playwright MCP: available to inspect, debug and interact with websites. Its output (console logs and page snapshots) goes to `.playwright-mcp/` at the repository root, which is git-ignored.
 - deliveries MCP: a local MCP server in `.agents/mcp/deliveries/`, registered in `opencode.json` (`node .agents/mcp/deliveries/server.js`). It exposes the tools `list_pending`, `add_delivery` and `remove_delivery` over `data/lliuraments.json`. It has its own `package.json` (dependencies: `@modelcontextprotocol/sdk` and `zod`; `node_modules/` is git-ignored) and its own tests: run `npm test` inside `.agents/mcp/deliveries/`. Its tests use sample data and never read or modify `data/lliuraments.json`. See its `README.md` for details.
+- Google Drive, Sheets, Docs and Slides MCPs: configured globally; act on my Google account with OAuth (drive scope). Creating files is allowed; every other Drive tool asks me first; sharing is denied.
+- Google Sheets "Lliuraments" (https://docs.google.com/spreadsheets/d/1VbkEnoo8hrmIYhElw3mgYa9lAdm_hnuLX-bUvXy9WZg/edit): the per-student summary is published here, with the header in row 1 (Alumne, Lliurades, Tard, Pendents) and one student per row starting at row 2, calculated from `data/lliuraments.json`.
+- Gmail MCP: configured globally (gmail.modify scope). Every Gmail tool asks me first, including sending; creating filters is denied.
