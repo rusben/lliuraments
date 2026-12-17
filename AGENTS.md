@@ -63,12 +63,13 @@ Defined in `.agents/skills/`:
 - `data/lliuraments.json` — the data file, created and updated by `server.js`.
 - `tests/` — the tests: `lliuraments.test.mjs` (unit tests of the logic) and `api.test.mjs` (API tests).
 - `cli/` — a standalone function calling CLI for the Lliuraments data, separate from the web app: its own `package.json` (no dependencies), `src/app.js` (entry point), `src/llm.js` (model calls) and `src/tools.js` (read-only tools over `data/lliuraments.json`). It is configured through `cli/settings.env` (git-ignored, copied from the committed `cli/settings.env.example`). It has no tests of its own. It answers questions about the data with function calling: run it with `cd cli` and `npm start -- "question"`. It is a separate program: it is built directly with the `build` agent and does **not** go through the `/next-task` or `/run-tasks` flow, and it has no task in `tasks/` or `PLAN.md`.
-- `docs/` — usage documentation, e.g. `cli-exemple.md` (a real example of running the CLI).
+- `docs/` — usage documentation, e.g. `cli-exemple.md` (a real example of running the CLI), and `captures/` (screenshots of the app, e.g. `lliuraments.png`).
 - The application starts with `npm start` and is opened at `http://localhost:3000`.
 
 ## Validation
 
 - Run `npm test` (`node --test`, no dependencies) after every change and make sure **all** tests pass before reporting or committing.
+- After changing the `deliveries` MCP server, also run `npm test` inside `.agents/mcp/deliveries/` (its own suite, with its own dependencies).
 - The reviewer runs `npm test` (all tests, not only the new ones) and includes its full output in the report. A task is only "done" if every test passes; if any test fails, the task is not done.
 - No test may modify `data/lliuraments.json`: the API tests start `createServer` on port `0` with a temporary copy of the data.
 - Never run `npm start` during validation: it does not finish.
@@ -78,3 +79,8 @@ Defined in `.agents/skills/`:
 - Everything in the harness (agents, commands, skills and this `AGENTS.md`), the code, the comments, the file and function names, the JSON keys, `PLAN.md`, the tasks and the commit messages is **always written in English**, even when the user writes in Catalan.
 - Only the text the user sees on the web, `README.md` and the user-facing docs in `docs/` are in Catalan.
 - Responses to the user are made in the user's language.
+
+# MCPs
+- GitHub MCP: configured globally; the token is read from ~/.secrets/github_token. Never write the token in any file.
+- Playwright MCP: available to inspect, debug and interact with websites.
+- deliveries MCP: a local MCP server in `.agents/mcp/deliveries/`, registered in `opencode.json` (`node .agents/mcp/deliveries/server.js`). It exposes the tools `list_pending`, `add_delivery` and `remove_delivery` over `data/lliuraments.json`. It has its own `package.json` (dependencies: `@modelcontextprotocol/sdk` and `zod`; `node_modules/` is git-ignored) and its own tests: run `npm test` inside `.agents/mcp/deliveries/`. Its tests use sample data and never read or modify `data/lliuraments.json`. See its `README.md` for details.
