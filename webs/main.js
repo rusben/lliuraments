@@ -1,6 +1,7 @@
 import {
   cellStatus,
   formatDate,
+  filterStudents,
   studentTotals,
   practiceRate,
   daysRemaining,
@@ -23,6 +24,7 @@ const SAVE_ERROR_MESSAGE = "No s'han pogut desar les dades.";
 
 const statusMessage = document.getElementById("status-message");
 const tableContainer = document.getElementById("table-container");
+const studentSearchInput = document.getElementById("student-search");
 const studentForm = document.getElementById("student-form");
 const studentNameInput = document.getElementById("student-name");
 const studentGroupInput = document.getElementById("student-group");
@@ -283,7 +285,13 @@ function todayIso() {
 }
 
 function renderTable(data) {
-  const { practices, students } = data;
+  const { practices } = data;
+  const students = filterStudents(data.students, studentSearchInput.value);
+
+  if (students.length === 0) {
+    showMessage("No s'ha trobat cap estudiant amb aquest nom.");
+    return;
+  }
 
   const table = document.createElement("table");
   table.className = "delivery-table";
@@ -486,6 +494,10 @@ async function loadData() {
     showMessage("No s'han pogut carregar les dades.");
   }
 }
+
+studentSearchInput.addEventListener("input", () => {
+  if (currentData) render(currentData);
+});
 
 studentForm.addEventListener("submit", async (event) => {
   event.preventDefault();

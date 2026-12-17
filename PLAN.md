@@ -91,3 +91,4 @@ Two notes before we start: (1) I have understood that the app does not *open* th
 4:[done] T04 · Mark a delivery · tasks/T04-mark-a-delivery.md
 5:[done] T05 · Undo a delivery · tasks/T05-undo-a-delivery.md
 6:[done] T06 · Polished product · tasks/T06-polished-product.md
+7:[done] T07 · Filter the student table by name · tasks/T07-filter-students-by-name.md

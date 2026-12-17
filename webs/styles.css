@@ -253,6 +253,14 @@ main {
   min-width: 200px;
 }
 
+.search-field {
+  margin-bottom: var(--space-3);
+}
+
+.search-field input {
+  min-width: 260px;
+}
+
 .button {
   font: inherit;
   font-weight: 600;

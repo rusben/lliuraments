@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   cellStatus,
   formatDate,
+  filterStudents,
   addStudent,
   updateStudent,
   deleteStudent,
@@ -337,3 +338,47 @@ test("daysLabel never shows a negative number when the due date is past", () => 
   assert.equal(daysLabel(-1), "Va acabar fa 1 dia");
   assert.equal(daysLabel(-56), "Va acabar fa 56 dies");
 });
+
+const searchStudents = [
+  { id: 1, name: "Laia Ferrer Puig", group: "2DAM" },
+  { id: 2, name: "Anna Bosch", group: "2DAM" },
+  { id: 3, name: "Joana Vidal", group: "2DAW" },
+  { id: 4, name: "Marc García Solé", group: "2DAW" },
+];
+
+test("filterStudents returns only the students whose name contains the query (partial match)", () => {
+  const result = filterStudents(searchStudents, "ferr");
+  assert.deepEqual(result, [
+    { id: 1, name: "Laia Ferrer Puig", group: "2DAM" },
+  ]);
+});
+
+test("filterStudents ignores case", () => {
+  const result = filterStudents(searchStudents, "ANNA");
+  assert.deepEqual(result.map((student) => student.name), [
+    "Anna Bosch",
+  ]);
+});
+
+test("filterStudents ignores accents", () => {
+  const result = filterStudents(searchStudents, "garcia");
+  assert.deepEqual(result.map((student) => student.name), [
+    "Marc García Solé",
+  ]);
+});
+
+test("filterStudents returns all students when the query is empty or whitespace-only", () => {
+  assert.deepEqual(filterStudents(searchStudents, ""), searchStudents);
+  assert.deepEqual(filterStudents(searchStudents, "   "), searchStudents);
+});
+
+test("filterStudents returns an empty list when no student matches", () => {
+  assert.deepEqual(filterStudents(searchStudents, "zzz"), []);
+});
+
+test("filterStudents does not mutate the input list", () => {
+  const snapshot = JSON.parse(JSON.stringify(searchStudents));
+  filterStudents(searchStudents, "ana");
+  assert.deepEqual(searchStudents, snapshot);
+});
+

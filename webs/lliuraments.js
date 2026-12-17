@@ -22,6 +22,31 @@ export function formatDate(isoDate) {
 }
 
 /**
+ * Returns a new list with only the students whose name contains the query as
+ * a partial match, ignoring case and accents (for example «ana» matches
+ * «Anna» and «Joana», «garcia» matches «García»). An empty or whitespace-only
+ * query returns all students. Does not mutate the input list.
+ * @param {{ id: number, name: string, group: string }[]} students
+ * @param {string} query
+ * @returns {{ id: number, name: string, group: string }[]}
+ */
+export function filterStudents(students, query) {
+  const normalizedQuery = String(query ?? "")
+    .trim()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+  if (normalizedQuery === "") return [...students];
+  return students.filter((student) =>
+    String(student.name ?? "")
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "")
+      .toLowerCase()
+      .includes(normalizedQuery)
+  );
+}
+
+/**
  * Returns true when a student name is valid: a non-empty string after trimming.
  * @param {unknown} name
  * @returns {boolean}
